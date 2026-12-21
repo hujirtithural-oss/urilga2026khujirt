@@ -210,7 +210,7 @@
     <!-- Цас орох дэвсгэр -->
     <canvas id="snow"></canvas>
 
-    <!-- Шинэ жилийн ая (Өөрийн MP3 файлын линкийг энд сольж болно) -->
+    <!-- Шинэ жилийн ая ([https://www.youtube.com/watch?v=aAkMkVFwAoo&list=RDaAkMkVFwAoo&start_radio=1]) -->
     <audio id="bgMusic" loop>
         <source src="https://wikimedia.org" type="audio/ogg">
     </audio>
@@ -233,7 +233,7 @@
         <h1>УРИЛГА</h1>
 
         <p class="greeting">
-            Эрхэм хүндэт ...................... таныг br>
+            Эрхэм хүндэт таныг>
             <strong>Шинэ жилийн баярын цэнгүүнд</strong> хүрэлцэн ирэхийг урьж байна.
         </p>
 
@@ -265,7 +265,7 @@
             <div class="time-box"><span class="num" id="minutes">00</span><span class="txt">Минут</span></div>
             <div class="time-box"><span class="num" id="seconds">00</span><span class="txt">Секунд</span></div>
         </div>
-
+https://docs.google.com/forms/d/e/1FAIpQLSfZtSlNWCJjLe0qwbgoqX5dGxKsVc-MeWsktCY39EljezLMuQ/viewform?usp=publish-editor
         <p class="footer-note">
             Танан цагаан цас бударсан тансаг сайхан баяр ирлээ. 
 Шинэхэн бvхний эхлэл шинэ жил хаяанд ирлээ. 
