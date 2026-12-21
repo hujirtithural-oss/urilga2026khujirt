@@ -240,7 +240,7 @@
     <!-- Цас орох дэвсгэр -->
     <canvas id="snow"></canvas>
 
-    <!-- Далд YouTube дуу тоглуулагч -->
+    <!-- Далд [YouTube] дуу тоглуулагч -->
     <div id="yt-player"></div>
 
     <!-- Дуу удирдах товч -->
@@ -319,7 +319,7 @@
         let isPlaying = false;
         const musicBtn = document.getElementById('musicBtn');
 
-        // YouTube тоглуулагч бэлтгэх (aAkMkVFwAoo = Mariah Carey - All I Want for Christmas Is You)
+        // YouTube тоглуулагч бэлтгэх ([aAkMkVFwAoo = Mariah Carey - All I Want for Christmas Is You](https://www.youtube.com/watch?v=aAkMkVFwAoo&list=RDaAkMkVFwAoo&start_radio=1))
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('yt-player', {
                 height: '1',
@@ -422,4 +422,3 @@
         drawSnow();
     </script>
 </body>
-</html>
