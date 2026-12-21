@@ -306,20 +306,22 @@
 Хөнгөн аялгуу сэтгэл гижигднэм.
 Хүсэл мөрөөдөл ирээдүйг хөглөнөм.
 Ирж буй шинэ оны баярын мэнд хvргэе
-Хуучин оноо үдэж, ирж буй шинэ оноо аз жаргал амжилт бүтээлээр дүүрэн хамтдаа угтацгаая. 🥂
-Ирэх эсэхээ доор мэдэгдээрэй! <br><br>
+Хуучин оноо үдэж, ирж буй шинэ оноо 
+аз жаргал амжилт бүтээлээр дүүрэн хамтдаа угтацгаая. 🥂
+Шинэ оны мэнд хүргэе.
+Ирэх эсэхээ мэдэгдээрэй! <br><br>
             <strong></strong>
         </p>
     </div>
 
     <!-- YouTube IFrame API ачаалах -->
-    <script src="https://youtube.com"></script>
+    <script src="[https://youtube.com](https://www.youtube.com/watch?v=aAkMkVFwAoo&list=RDaAkMkVFwAoo&start_radio=1)"></script>
     <script>
         let player;
         let isPlaying = false;
         const musicBtn = document.getElementById('musicBtn');
 
-        // YouTube тоглуулагч бэлтгэх ([aAkMkVFwAoo = Mariah Carey - All I Want for Christmas Is You](https://www.youtube.com/watch?v=aAkMkVFwAoo&list=RDaAkMkVFwAoo&start_radio=1))
+        // YouTube тоглуулагч бэлтгэх)
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('yt-player', {
                 height: '1',
