@@ -1,4 +1,5 @@
-<Index.html>
+Index.html
+<!DOCTYPE html>
 <html lang="mn">
 <head>
     <meta charset="UTF-8">
@@ -146,14 +147,34 @@
         .detail-item span.label {
             color: #f3c623;
             font-weight: 600;
-            min-width: 90px;
+            min-width: 110px;
+        }
+
+        /* Ирц бүртгэх товч (Google Form) */
+        .rsvp-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #28a745, #218838);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            margin: 10px 0 25px 0;
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .rsvp-btn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
         }
 
         /* Цаг тоолуур */
         .countdown {
             display: flex;
             justify-content: space-around;
-            margin: 25px 0;
+            margin: 15px 0 25px 0;
             gap: 10px;
         }
 
@@ -180,7 +201,7 @@
         .footer-note {
             font-size: 0.9rem;
             color: #bbb;
-            margin-top: 20px;
+            margin-top: 15px;
             line-height: 1.5;
         }
 
@@ -203,6 +224,17 @@
             justify-content: center;
             align-items: center;
         }
+
+        /* Далд YouTube тоглуулагч */
+        #yt-player {
+            position: fixed;
+            top: -1000px;
+            left: -1000px;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body>
@@ -210,17 +242,15 @@
     <!-- Цас орох дэвсгэр -->
     <canvas id="snow"></canvas>
 
-    <!-- Шинэ жилийн ая (Өөрийн MP3 файлын линкийг энд сольж болно) -->
-    <audio id="bgMusic" loop>
-        <source src="https://www.youtube.com/watch?v=aAkMkVFwAoo&list=RDaAkMkVFwAoo&start_radio=1">
-    </audio>
+    <!-- Далд YouTube дуу тоглуулагч -->
+    <div id="yt-player"></div>
 
     <!-- Дуу удирдах товч -->
     <button class="music-control" id="musicBtn" onclick="toggleMusic()" title="Ая тоглуулах/зогсоох">🎵</button>
 
     <!-- 1. Эхлэл дэлгэц (Урилга нээх) -->
     <div class="cover-screen" id="coverScreen">
-        <div class="org-name">Хужирт сумын ИТХурал, ЗДТГазар</div>
+        <div class="org-name">Хужирт ИТХ, ЗДТГ</div>
         <h2 class="cover-title">✨ Шинэ жилийн Урилга ✨</h2>
         <p style="color: #ccc; max-width: 350px;">Танд баярын мэнд хүргэе! Доорх товч дээр дарж урилгаа нээнэ үү.</p>
         <button class="open-btn" onclick="openInvitation()">📩 Урилга нээх</button>
@@ -229,12 +259,12 @@
     <!-- 2. Үндсэн урилга -->
     <div class="invitation-card">
         <!-- Энд байгууллагын нэрээ бичнэ -->
-        <div class="org-name"> Хужирт сумын ИТХурал, ЗДТГазар </div>
+        <div class="org-name">БАЙГУУЛЛАГЫН НЭР</div>
         <h1>УРИЛГА</h1>
 
         <p class="greeting">
-            Таныг
-            <strong>Хужирт сумын Засаг даргын Тамгын газраас зохион байгуулж буй Шинэ жилийн баярын цэнгүүнд</strong> хүрэлцэн ирэхийг урьж байна.
+            Таныг<br>
+            Хужирт сумын ЗДТГ-аас зохион байгуулж буй <strong>Шинэ жилийн баярын цэнгүүнд</strong> хүрэлцэн ирэхийг урьж байна.
         </p>
 
         <!-- Үндсэн мэдээлэл -->
@@ -253,9 +283,15 @@
             </div>
             <div class="detail-item">
                 <span class="label">👔 Хувцаслалт:</span>
-                <span>Гоёлын </span>
+                <span>Гоёлын</span>
             </div>
         </div>
+
+        <!-- Google Forms ирц бүртгэх товч -->
+        <p style="font-size: 0.9rem; color: #e0e0e0; margin-bottom: 5px;">Та оролцох эсэхээ доорх товчоор баталгаажуулна уу:</p>
+        <a href="https://forms.gle/dzYPPh7hMKJeexQcA" target="_blank" class="rsvp-btn">
+            ✅ Ирэх / Ирэхгүй сонгох
+        </a>
 
         <!-- Баяр болох хүртэлх хугацаа -->
         <p style="font-size: 0.85rem; color: #f3c623;">Баяр болох хүртэл:</p>
@@ -272,40 +308,63 @@
 Хөнгөн аялгуу сэтгэл гижигднэм. 
 Хүсэл мөрөөдөл ирээдүйг хөглөнөм. 
 Хуучин оноо үдэж, ирж буй шинэ оноо аз жаргал амжилт бүтээлээр дүүрэн хамтдаа угтацгаая. 🥂
-Шинэ оны баярын мэнд хvргэе <br><br>
-            <strong>Хүндэтгэсэн: ИТХурал, ЗДТГазар</strong>
+Шинэ оны баярын мэнд хvргэе!<br><br>
+            <strong> </strong>
         </p>
     </div>
-https://forms.gle/CQAor6cAAyRmQhrg8 
-    <script>
-        // 1. Урилга нээх ба дуу эхлүүлэх
-        const music = document.getElementById('bgMusic');
-        const musicBtn = document.getElementById('musicBtn');
-        let isPlaying = false;
 
-        function openInvitation() {
-            document.getElementById('coverScreen').classList.add('hidden');
-            music.play().then(() => {
-                isPlaying = true;
-                musicBtn.textContent = '🔊';
-            }).catch(() => {
-                isPlaying = false;
-                musicBtn.textContent = '🔇';
+    <!-- YouTube IFrame API ачаалах -->
+    <script src="https://youtube.com"></script>
+    <script>
+        let player;
+        let isPlaying = false;
+        const musicBtn = document.getElementById('musicBtn');
+
+        // YouTube тоглуулагч бэлтгэх (aAkMkVFwAoo = Mariah Carey - All I Want for Christmas Is You)
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                height: '1',
+                width: '1',
+                videoId: 'aAkMkVFwAoo',
+                playerVars: {
+                    'autoplay': 0,
+                    'controls': 0,
+                    'loop': 1,
+                    'playlist': 'aAkMkVFwAoo'
+                },
+                events: {
+                    'onStateChange': function(event) {
+                        if (event.data === YT.PlayerState.ENDED) {
+                            player.playVideo();
+                        }
+                    }
+                }
             });
         }
 
+        // Урилга нээх ба YouTube дуу эхлүүлэх
+        function openInvitation() {
+            document.getElementById('coverScreen').classList.add('hidden');
+            if (player && typeof player.playVideo === 'function') {
+                player.playVideo();
+                isPlaying = true;
+                musicBtn.textContent = '🔊';
+            }
+        }
+
         function toggleMusic() {
+            if (!player || typeof player.playVideo !== 'function') return;
             if (isPlaying) {
-                music.pause();
+                player.pauseVideo();
                 musicBtn.textContent = '🔇';
             } else {
-                music.play();
+                player.playVideo();
                 musicBtn.textContent = '🔊';
             }
             isPlaying = !isPlaying;
         }
 
-        // 2. Цаг тоолуур (Энд баярын огноо, цагаа тохируулна уу)
+        // Цаг тоолуур (Огноо, цагаа энд тохируулна уу)
         const eventDate = new Date("2026-12-26T17:00:00").getTime();
 
         setInterval(() => {
@@ -320,7 +379,7 @@ https://forms.gle/CQAor6cAAyRmQhrg8
             }
         }, 1000);
 
-        // 3. Цас орох анимац
+        // Цас орох анимац
         const canvas = document.getElementById('snow');
         const ctx = canvas.getContext('2d');
         let width = canvas.width = window.innerWidth;
