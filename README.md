@@ -1,5 +1,4 @@
-<Index.html>
-<html lang="mn">
+<Index.html lang="mn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -258,7 +257,7 @@
     <!-- 2. Үндсэн урилга -->
     <div class="invitation-card">
         <!-- Энд байгууллагын нэрээ бичнэ -->
-        <div class="org-name">Хужирт сумын ИТХ, ЗДТГ</div>
+        <div class="Хужирт сумын ИТХ, ЗДТГ"></div>
         <h1>УРИЛГА</h1>
 
         <p class="greeting">
